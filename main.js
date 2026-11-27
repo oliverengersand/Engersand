@@ -18,7 +18,7 @@
   function loadGalleries() {
     if (galleries) return Promise.resolve(galleries);
     if (window.GALLERIES) { galleries = window.GALLERIES; return Promise.resolve(galleries); }
-    return fetch("assets/photos/galleries.json?v=20261127b").then(function (r) {
+    return fetch("assets/photos/galleries.json?v=20261127c").then(function (r) {
       if (!r.ok) throw new Error("gallery");
       return r.json();
     }).then(function (data) {
@@ -26,6 +26,42 @@
       return data;
     });
   }
+
+  /* A Brief Case premiere. UTC instant, so every timezone counts down to the same moment.
+     Without JS the banner stays on the out now line and the panel stays hidden. */
+  (function () {
+    var premiereAt = Date.parse("2026-11-27T11:00:00Z");
+    if (isNaN(premiereAt)) return;
+    var panel = document.querySelector(".premiere");
+    var clockEl = panel && panel.querySelector(".premiere__clock");
+    var links = document.querySelectorAll(".announce__text");
+    var before = "New short film premieres today at 12:00: A Brief Case";
+    var after = "New short film out now: A Brief Case";
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function clock(ms) {
+      var s = Math.max(0, Math.floor(ms / 1000));
+      return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor((s % 3600) / 60)) + ":" + pad(s % 60);
+    }
+    function sync() {
+      var remain = premiereAt - Date.now();
+      if (remain <= 0) {
+        if (panel) panel.hidden = true;
+        links.forEach(function (a) { a.textContent = after; });
+        return false;
+      }
+      links.forEach(function (a) { a.textContent = before; });
+      if (panel && clockEl) {
+        panel.hidden = false;
+        clockEl.textContent = clock(remain);
+      }
+      return true;
+    }
+    if (sync()) {
+      var timer = setInterval(function () {
+        if (!sync()) clearInterval(timer);
+      }, 1000);
+    }
+  })();
 
   /* Current section in the sticky nav. */
   const navLinks = document.querySelectorAll(".site-header nav a[href^='#']");
