@@ -19,10 +19,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Oliver Engersand, video editor and filmmaker, in electric blue with a sparkle star">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="styles.css?v=20261123a">
+  <link rel="stylesheet" href="styles.css?v=20261127a">
   <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="main.js?v=20261123a" defer></script>
+  <script src="main.js?v=20261127a" defer></script>
 </head>
 <body class="page-about">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -30,19 +30,19 @@
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <script>
-    try { if (localStorage.getItem("announce-film") === "1") document.documentElement.classList.add("announce-off"); } catch (e) {}
+    try { if (localStorage.getItem("announce-brief-case") === "1") document.documentElement.classList.add("announce-off"); } catch (e) {}
   </script>
   <div class="announce">
     <p class="announce__pill">
       <span class="announce__dot" aria-hidden="true"></span>
-      <span class="announce__text">New short film coming soon</span>
+      <a class="announce__text" href="index.html#a-brief-case">New short film out now: A Brief Case</a>
       <button class="announce__close" type="button" aria-label="Dismiss announcement">×</button>
     </p>
   </div>
   <script>
     document.querySelector(".announce__close").addEventListener("click", function () {
       document.documentElement.classList.add("announce-off");
-      try { localStorage.setItem("announce-film", "1"); } catch (e) {}
+      try { localStorage.setItem("announce-brief-case", "1"); } catch (e) {}
     });
   </script>
 

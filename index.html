@@ -20,11 +20,11 @@
   <meta property="og:image:alt" content="Oliver Engersand, video editor and filmmaker, in electric blue with a sparkle star">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="assets/video/schizomann-preview-poster.webp" imagesrcset="assets/video/schizomann-preview-poster-828.webp 828w, assets/video/schizomann-preview-poster.webp 1280w" imagesizes="(max-width: 760px) 100vw, 55vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261123a">
+  <link rel="stylesheet" href="styles.css?v=20261127a">
   <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="assets/photos/galleries.js?v=20261123a" defer></script>
-  <script src="main.js?v=20261123a" defer></script>
+  <script src="assets/photos/galleries.js?v=20261127a" defer></script>
+  <script src="main.js?v=20261127a" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Oliver Engersand","jobTitle":"Video editor and filmmaker","url":"https://engersand.com/","email":"mailto:oliverengersand@gmail.com","sameAs":["https://www.youtube.com/@Engersand","https://www.instagram.com/oliver_e__/"]}
   </script>
@@ -35,19 +35,19 @@
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <script>
-    try { if (localStorage.getItem("announce-film") === "1") document.documentElement.classList.add("announce-off"); } catch (e) {}
+    try { if (localStorage.getItem("announce-brief-case") === "1") document.documentElement.classList.add("announce-off"); } catch (e) {}
   </script>
   <div class="announce">
     <p class="announce__pill">
       <span class="announce__dot" aria-hidden="true"></span>
-      <span class="announce__text">New short film coming soon</span>
+      <a class="announce__text" href="#a-brief-case">New short film out now: A Brief Case</a>
       <button class="announce__close" type="button" aria-label="Dismiss announcement">×</button>
     </p>
   </div>
   <script>
     document.querySelector(".announce__close").addEventListener("click", function () {
       document.documentElement.classList.add("announce-off");
-      try { localStorage.setItem("announce-film", "1"); } catch (e) {}
+      try { localStorage.setItem("announce-brief-case", "1"); } catch (e) {}
     });
   </script>
 
@@ -203,8 +203,9 @@
             <div class="card__body">
               <p class="card__kicker">Short films</p>
               <h3 class="card__title">Short Films</h3>
-              <p class="card__text">Two short films I've written, directed, shot and edited. SCHIZOMANN is a solo project, and Dissociation was a joint project for Amandusfestivalen 2025.</p>
+              <p class="card__text">SCHIZOMANN is a solo project, and Dissociation was a joint project for Amandusfestivalen 2025. A Brief Case is a short film from 2026.</p>
               <ol class="films">
+                <li id="a-brief-case"><a class="films__name play-link" href="https://www.youtube.com/watch?v=McjV5bomXjM" data-yt="McjV5bomXjM" data-ratio="16/9" data-title="A Brief Case">A Brief Case</a><span class="films__role">2026</span></li>
                 <li><a class="films__name play-link" href="https://www.youtube.com/watch?v=Q04KvQcQIoU" data-yt="Q04KvQcQIoU" data-ratio="16/9" data-title="SCHIZOMANN">SCHIZOMANN</a><span class="films__role">Writer, director, camera, editor · solo project</span></li>
                 <li><a class="films__name play-link" href="https://www.youtube.com/watch?v=o310hP-DcL8" data-yt="o310hP-DcL8" data-ratio="16/9" data-title="Dissociation">Dissociation</a><span class="films__role">Amandusfestivalen 2025 · co-writer, co-director, camera, editor</span></li>
               </ol>
